@@ -310,20 +310,45 @@ export const getPasswords = (c: Context<HonoCustomType>): string[] => {
 }
 
 export const getAdminPasswords = (c: Context<HonoCustomType>): string[] => {
-    if (!c.env.ADMIN_PASSWORDS) {
+    const value = c.env.ADMIN_PASSWORDS;
+    if (!value) {
         return [];
     }
-    // check if ADMIN_PASSWORDS is an array, if not use json.parse
-    if (!Array.isArray(c.env.ADMIN_PASSWORDS)) {
-        try {
-            const res = JSON.parse(c.env.ADMIN_PASSWORDS) as string[];
-            return res.filter((item) => item.length > 0);
-        } catch (e) {
-            console.error("Failed to parse ADMIN_PASSWORDS", e);
-            return [];
-        }
+
+    if (Array.isArray(value)) {
+        return value
+            .filter((item): item is string => typeof item === "string")
+            .map(item => item.trim())
+            .filter(item => item.length > 0);
     }
-    return c.env.ADMIN_PASSWORDS.filter((item) => item.length > 0);
+
+    if (typeof value === "string") {
+        const text = value.trim();
+        if (!text) return [];
+
+        // 1. 正常 JSON 数组格式：["a","b"]
+        if (text.startsWith("[")) {
+            try {
+                const parsed = JSON.parse(text);
+                if (Array.isArray(parsed)) {
+                    return parsed
+                        .filter((item): item is string => typeof item === "string")
+                        .map(item => item.trim())
+                        .filter(item => item.length > 0);
+                }
+            } catch (e) {
+                console.error("Failed to parse ADMIN_PASSWORDS", e);
+            }
+        }
+
+        // 2. 兼容普通字符串或逗号分隔：byhkke1+31-1 或 a,b
+        return text
+            .split(",")
+            .map(item => item.trim())
+            .filter(item => item.length > 0);
+    }
+
+    return [];
 }
 
 export const checkIsAdmin = (c: Context<HonoCustomType>): boolean => {
