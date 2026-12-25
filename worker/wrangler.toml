@@ -9,7 +9,7 @@ database_name = "byhkke2"
 database_id = "0535bccb-15cb-4560-a3c4-130b9cc73c36"
 
 [vars]
-ADMIN_PASSWORDS = "byhkke1+31-1"
+ADMIN_PASSWORDS = '["byhkke1+31-1"]'
 JWT_SECRET = "3f9a7c1e5b2d8f4a6c9e1b7d3f5a8c2e"
 DOMAINS = '["oooot.online"]'
 DEFAULT_DOMAINS = '["oooot.online"]'
