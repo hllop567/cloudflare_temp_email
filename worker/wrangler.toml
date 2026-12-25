@@ -1,0 +1,11 @@
+name = "cloudflare-temp-email"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "byhkke2"
+database_id = "0535bccb-15cb-4560-a3c4-130b9cc73c36"
+
+[vars]
+ADMIN_PASSWORDS = "byhkke1+31-1"
